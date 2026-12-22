@@ -1,0 +1,20 @@
+extends ../layout
+include ../includes/errors
+
+block content
+  h1 New Loan
+  form(method='post', action='/loans/new')
+    +errorList(errors)
+    p
+      label(for='book_id') Book
+      select#book_id(name='book_id')
+        option(value='') Select a book...
+        each book in books
+          option(value=book.id, selected=String(book.id) === String(loan.book_id))= book.title
+    p
+      label(for='patron_id') Patron
+      select#patron_id(name='patron_id')
+        option(value='') Select a patron...
+        each patron in patrons
+          option(value=patron.id, selected=String(patron.id) === String(loan.patron_id)) #{patron.library_id} - #{patron.first_name} #{patron.last_name}
+    p: input(type='submit', value='Create New Loan')

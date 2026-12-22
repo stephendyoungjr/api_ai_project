@@ -1,0 +1,7 @@
+//- Create button + search form used at the top of list pages
+mixin createSearch(createHref, createLabel, search)
+  .create-search-container
+    a.button(href=createHref)= createLabel
+    form(method='get')
+      input#search(type='search', name='search', placeholder='Search...', value=search)
+      button.search-btn(type='submit') Search

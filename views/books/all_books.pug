@@ -1,0 +1,26 @@
+extends ../layout
+include ../includes/search
+include ../includes/pagination
+
+block content
+  h1 Books
+  +createSearch('/books/new', 'Create New Book', search)
+  table
+    thead
+      tr
+        th Title
+        th Author
+        th Genre
+        th Year Released
+    tbody
+      if books.length
+        each book in books
+          tr
+            td: a(href=`/books/${book.id}`)= book.title
+            td= book.author
+            td= book.genre
+            td= book.first_published
+      else
+        tr
+          td(colspan='4') No results found.
+  +pagination(pager, search, '/books')

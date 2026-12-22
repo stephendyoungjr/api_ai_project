@@ -1,0 +1,7 @@
+//- Friendly validation error list (only shown when there are errors)
+mixin errorList(errors)
+  if errors && errors.length
+    h2.error Oooops!
+    ul.error
+      each message in errors
+        li= message

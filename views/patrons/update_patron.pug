@@ -1,0 +1,13 @@
+extends ../layout
+include ../includes/errors
+include ../includes/patron_fields
+include ../includes/loan_table
+
+block content
+  h1 Patron: #{heading}
+  form(method='post', action=`/patrons/${patron.id}?_method=PUT`)
+    +errorList(errors)
+    +patronFields(patron)
+    p: input(type='submit', value='Update')
+  h2 Loan History
+  +loanTable(loans)

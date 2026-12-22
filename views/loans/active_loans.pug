@@ -1,0 +1,9 @@
+extends ../layout
+include ../includes/loan_filters
+include ../includes/loan_table
+
+block content
+  h1 Active Loans
+  p: a.button(href='/loans/new') Create New Loan
+  +loanFilters()
+  +loanTable(loans)

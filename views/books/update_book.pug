@@ -1,0 +1,10 @@
+extends ../layout
+include ../includes/errors
+include ../includes/book_fields
+
+block content
+  h1 Book: #{heading || book.title}
+  form(method='post', action=`/books/${book.id}?_method=PUT`)
+    +errorList(errors)
+    +bookFields(book)
+    p: input(type='submit', value='Update')

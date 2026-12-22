@@ -1,0 +1,28 @@
+extends ../layout
+include ../includes/search
+include ../includes/pagination
+
+block content
+  h1 Patrons
+  +createSearch('/patrons/new', 'Create New Patron', search)
+  table
+    thead
+      tr
+        th Name
+        th Address
+        th Email
+        th Library ID
+        th Zip
+    tbody
+      if patrons.length
+        each patron in patrons
+          tr
+            td: a(href=`/patrons/${patron.id}`) #{patron.first_name} #{patron.last_name}
+            td= patron.address
+            td= patron.email
+            td MCL#{patron.library_id}
+            td= patron.zip_code
+      else
+        tr
+          td(colspan='5') No results found.
+  +pagination(pager, search, '/patrons')

@@ -1,0 +1,14 @@
+//- Shared book form fields; `book` holds the current values
+mixin bookFields(book)
+  p
+    label(for='title') Title
+    input#title(type='text', name='title', value=book.title)
+  p
+    label(for='author') Author
+    input#author(type='text', name='author', value=book.author)
+  p
+    label(for='genre') Genre
+    input#genre(type='text', name='genre', value=book.genre)
+  p
+    label(for='first_published') First Published
+    input#first_published(type='text', name='first_published', value=book.first_published)

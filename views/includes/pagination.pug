@@ -1,0 +1,13 @@
+//- Pagination links; keeps the current search term in every link
+mixin pagination(pager, search, basePath)
+  - const q = search ? '&search=' + encodeURIComponent(search) : ''
+  if pager.totalPages > 1
+    nav.pagination
+      ul
+        if pager.current > 1
+          li: a(href=`${basePath}?page=${pager.current - 1}${q}`) Previous
+        each n in Array.from({ length: pager.totalPages }, (_, i) => i + 1)
+          li(class=n === pager.current ? 'active' : '')
+            a(href=`${basePath}?page=${n}${q}`)= n
+        if pager.current < pager.totalPages
+          li: a(href=`${basePath}?page=${pager.current + 1}${q}`) Next

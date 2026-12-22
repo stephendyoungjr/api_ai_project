@@ -1,0 +1,12 @@
+extends ../layout
+include ../includes/search
+include ../includes/pagination
+include ../includes/loan_filters
+include ../includes/loan_table
+
+block content
+  h1 Loans
+  +createSearch('/loans/new', 'Create New Loan', search)
+  +loanFilters()
+  +loanTable(loans)
+  +pagination(pager, search, '/loans')

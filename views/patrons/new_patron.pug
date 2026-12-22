@@ -1,0 +1,10 @@
+extends ../layout
+include ../includes/errors
+include ../includes/patron_fields
+
+block content
+  h1 New Patron
+  form(method='post', action='/patrons/new')
+    +errorList(errors)
+    +patronFields(patron)
+    p: input(type='submit', value='Create New Patron')

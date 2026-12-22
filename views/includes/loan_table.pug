@@ -1,0 +1,26 @@
+//- Loans table; showPatronLink/emptyText keep it reusable across pages
+mixin loanTable(loans)
+  table
+    thead
+      tr
+        th Book
+        th Patron
+        th Loaned on
+        th Return by
+        th Returned on
+        th Action
+    tbody
+      if loans.length
+        each loan in loans
+          tr
+            td: a(href=`/books/${loan.book_id}`)= loan.Book.title
+            td: a(href=`/patrons/${loan.patron_id}`) #{loan.Patron.first_name} #{loan.Patron.last_name}
+            td= loan.loaned_on
+            td= loan.return_by
+            td= loan.returned_on
+            td
+              if !loan.returned_on
+                a.button(href=`/loans/${loan.id}/return`) Return Book
+      else
+        tr
+          td(colspan='6') No results found.
