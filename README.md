@@ -42,16 +42,16 @@ _Explain what parts of the project were challenging or didn't go as planned. Did
 _What were the benefits of using an AI assistant during this project?_
 
 - Fast scaffolding and consistent code across three resources.
-- Good at spotting edge cases (non-numeric IDs, already-returned loans, books already checked out).
+- Good at spotting edge cases
 - Explains its choices, which helps when reviewing the code.
 
 ### Cons
 
 _What were the downsides, limitations, or challenges when relying on AI during this project?_
 
-- Code still needs a human to read and test it; the assistant's first draft had a subtle bug.
+- Code still needs a human to read and test it; the assistant's first draft had a subtle bug, also can sound unnatural. 
 - It can assume things about the database that don't match the provided file.
-- Easy to accept code you don't fully understand, so review each piece against the project requirements.
+- Easy to accept code you don't fully understand, so review each piece against the project requirements
 
 ---
 
